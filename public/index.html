@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FirePulse TV — AI Cross-OTT &amp; Social Watch Experience</title>
+  <link rel="stylesheet" href="/styles/tv.css">
+</head>
+<body>
+  <div class="ambient-backdrop" aria-hidden="true"></div>
+
+  <header class="tv-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">🔥</span>
+      <div>
+        <h1>FirePulse TV</h1>
+        <p class="brand-sub">AI Mood Engine &amp; Cross-OTT Social Hub</p>
+      </div>
+    </div>
+
+    <nav class="header-controls" aria-label="Context and room controls">
+      <div class="control-group">
+        <label for="profile-select" class="sr-only">Active Viewer Profile</label>
+        <select id="profile-select" class="tv-select"></select>
+      </div>
+
+      <div class="control-group">
+        <label for="time-select" class="sr-only">Time of Day Context</label>
+        <select id="time-select" class="tv-select">
+          <option value="morning">🌅 Morning</option>
+          <option value="afternoon">☀️ Afternoon</option>
+          <option value="evening">🌆 Prime Evening</option>
+          <option value="late_night">🌙 Late Night</option>
+        </select>
+      </div>
+
+      <button type="button" id="mode-toggle-btn" class="tv-pill-btn">
+        <span id="mode-toggle-label">Mode: Group Watch Party</span>
+      </button>
+
+      <a id="companion-link" class="tv-pill-btn companion-cta" href="/mobile.html?room=FIRE-42" target="_blank" rel="noopener">
+        📱 Open Mobile Companion (<span id="room-code-badge">FIRE-42</span>)
+      </a>
+    </nav>
+  </header>
+
+  <main class="tv-main">
+    <section class="discovery-bar" aria-label="Mood and AI discovery controls">
+      <div class="mood-rail" id="mood-rail" role="group" aria-label="Select your current mood"></div>
+
+      <search class="ai-search-wrap">
+        <form id="ai-prompt-form" class="ai-prompt-form">
+          <label for="ai-prompt-input" class="sr-only">Ask FirePulse AI what to watch</label>
+          <input
+            type="search"
+            id="ai-prompt-input"
+            class="ai-prompt-input"
+            placeholder="Ask FirePulse AI: e.g. 'something funny and quick after a long day'"
+            autocomplete="off"
+          >
+          <button type="submit" class="tv-primary-btn">Ask AI</button>
+        </form>
+      </search>
+
+      <div class="platform-rail" id="platform-rail" role="group" aria-label="Filter by OTT platform"></div>
+
+      <div id="ai-concierge-banner" class="ai-concierge-banner" aria-live="polite">
+        <span class="ai-badge" id="ai-source-badge">FirePulse AI</span>
+        <p id="ai-summary-text">Blending mood, watch history, and time of day across your OTT platforms...</p>
+      </div>
+    </section>
+
+    <div class="tv-grid">
+      <div class="tv-primary-col">
+        <section id="hero-section" class="hero-card" aria-label="Top AI Recommendation">
+          <div class="hero-content">
+            <div class="hero-meta-top">
+              <span id="hero-platform-badge" class="platform-badge">PRIME</span>
+              <span id="hero-match-badge" class="match-badge">94% Match</span>
+              <span id="hero-specs" class="hero-specs">Series • 2024 • 55m</span>
+            </div>
+
+            <h2 id="hero-title" class="hero-title">Loading...</h2>
+            <p id="hero-tagline" class="hero-tagline"></p>
+            <p id="hero-synopsis" class="hero-synopsis"></p>
+
+            <div id="hero-reasons" class="reason-chips"></div>
+
+            <div class="score-breakdown" aria-label="AI recommendation signal breakdown">
+              <div class="score-metric">
+                <span>Past Behavior</span>
+                <div class="meter"><div id="bar-behavior" class="meter-fill"></div></div>
+                <strong id="val-behavior">0%</strong>
+              </div>
+              <div class="score-metric">
+                <span>Mood Fit</span>
+                <div class="meter"><div id="bar-mood" class="meter-fill"></div></div>
+                <strong id="val-mood">0%</strong>
+              </div>
+              <div class="score-metric">
+                <span>Time of Day</span>
+                <div class="meter"><div id="bar-time" class="meter-fill"></div></div>
+                <strong id="val-time">0%</strong>
+              </div>
+            </div>
+
+            <div class="hero-actions">
+              <button type="button" id="hero-watch-btn" class="tv-primary-btn lg">▶ Watch Together</button>
+              <button type="button" id="hero-vote-btn" class="tv-secondary-btn">🗳️ Vote Next Up</button>
+              <button type="button" id="hero-like-btn" class="tv-secondary-btn">👍 Like</button>
+              <button type="button" id="hero-skip-btn" class="tv-secondary-btn">⏭️ Not in Mood</button>
+            </div>
+          </div>
+
+          <div class="hero-visual" aria-hidden="true">
+            <div class="poster-art" id="hero-poster">
+              <span class="poster-platform-watermark" id="hero-watermark">PRIME</span>
+              <span class="poster-title-art" id="hero-poster-title">Title</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="rail-section" aria-label="Recommended across OTT platforms">
+          <div class="section-heading">
+            <h2 id="rail-heading">AI Consensus Picks Across OTTs</h2>
+            <span class="dpad-hint">Use ← → ↑ ↓ and Enter to navigate like a Fire TV remote</span>
+          </div>
+          <ul id="recommendation-rail" class="cards-rail"></ul>
+        </section>
+      </div>
+
+      <aside class="social-sidebar" aria-label="Watch party social hub">
+        <section class="sidebar-panel">
+          <div class="panel-header">
+            <h2>Watch Party Room</h2>
+            <button type="button" id="new-room-btn" class="mini-btn">+ New Room</button>
+          </div>
+          <p class="room-share-note">
+            Room <strong id="sidebar-room-code">FIRE-42</strong> •
+            <span id="ws-status" class="ws-status">Connecting...</span>
+          </p>
+          <ul id="participants-list" class="participants-list"></ul>
+        </section>
+
+        <section class="sidebar-panel">
+          <h2>Next Up Poll</h2>
+          <ul id="poll-list" class="poll-list"></ul>
+        </section>
+
+        <section class="sidebar-panel chat-panel">
+          <h2>Live Party Feed</h2>
+          <ul id="chat-feed" class="chat-feed" aria-live="polite"></ul>
+          <form id="tv-chat-form" class="tv-chat-form">
+            <label for="tv-chat-input" class="sr-only">Send party message</label>
+            <input type="text" id="tv-chat-input" placeholder="Send message or use Mobile..." maxlength="200">
+            <button type="submit" class="mini-btn">Send</button>
+          </form>
+          <div class="quick-reactions" aria-label="Send quick reaction">
+            <button type="button" class="react-btn" data-emoji="🔥" aria-label="React fire">🔥</button>
+            <button type="button" class="react-btn" data-emoji="😂" aria-label="React laugh">😂</button>
+            <button type="button" class="react-btn" data-emoji="🤯" aria-label="React mind blown">🤯</button>
+            <button type="button" class="react-btn" data-emoji="🍿" aria-label="React popcorn">🍿</button>
+            <button type="button" class="react-btn" data-emoji="😭" aria-label="React emotional">😭</button>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Native Modal Dialog for Synced Cross-OTT Watch Party Playback -->
+  <dialog id="player-dialog" closedby="any" aria-labelledby="player-dialog-title">
+    <div class="player-shell">
+      <header class="player-top">
+        <div>
+          <span id="player-ott-badge" class="platform-badge">PRIME</span>
+          <h1 id="player-dialog-title">Now Watching</h1>
+        </div>
+        <div class="player-top-actions">
+          <span id="player-deeplink" class="deeplink-pill"></span>
+          <form method="dialog">
+            <button type="submit" class="tv-secondary-btn" autofocus>Close Player</button>
+          </form>
+        </div>
+      </header>
+
+      <div class="player-stage" id="player-stage">
+        <div class="stage-visual">
+          <span class="stage-scene-label" id="player-scene-label">Scene 1</span>
+          <p class="stage-scene-caption" id="player-scene-caption">Synced across all party members</p>
+          <div class="stage-playback-pill" id="player-state-pill">PAUSED • 00:00</div>
+        </div>
+        <div id="floating-reactions-layer" class="floating-reactions-layer" aria-hidden="true"></div>
+        <div id="player-chat-overlay" class="player-chat-overlay" aria-live="polite"></div>
+      </div>
+
+      <div class="player-controls">
+        <button type="button" id="player-play-toggle" class="tv-primary-btn">▶ Play Synced</button>
+        <button type="button" id="player-back-btn" class="tv-secondary-btn">⏪ -15s</button>
+        <button type="button" id="player-fwd-btn" class="tv-secondary-btn">⏩ +15s</button>
+        <div class="player-scrubber-wrap">
+          <label for="player-scrubber" class="sr-only">Playback timeline</label>
+          <input type="range" id="player-scrubber" min="0" max="90" value="0">
+        </div>
+        <div class="quick-reactions">
+          <button type="button" class="react-btn" data-emoji="🔥" aria-label="React fire">🔥</button>
+          <button type="button" class="react-btn" data-emoji="😂" aria-label="React laugh">😂</button>
+          <button type="button" class="react-btn" data-emoji="🤯" aria-label="React mind blown">🤯</button>
+          <button type="button" class="react-btn" data-emoji="🍿" aria-label="React popcorn">🍿</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="/tv.js"></script>
+</body>
+</html>

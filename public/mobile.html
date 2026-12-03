@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FirePulse Companion — Second Screen &amp; Remote</title>
+  <link rel="stylesheet" href="/styles/mobile.css">
+</head>
+<body>
+  <header class="mobile-header">
+    <div>
+      <h1>FirePulse Companion</h1>
+      <p id="companion-status" class="status-line">Connecting to room...</p>
+    </div>
+    <a href="/" class="back-tv-link">📺 TV View</a>
+  </header>
+
+  <main class="mobile-main">
+    <section class="card" aria-label="Join watch party">
+      <h2>Your Profile &amp; Room</h2>
+      <form id="join-form" class="join-grid">
+        <div>
+          <label for="mobile-room-input">Room Code</label>
+          <input type="text" id="mobile-room-input" value="FIRE-42" maxlength="12" required>
+        </div>
+        <div>
+          <label for="mobile-profile-select">Who's Watching?</label>
+          <select id="mobile-profile-select"></select>
+        </div>
+        <button type="submit" class="primary-btn">Sync to TV</button>
+      </form>
+    </section>
+
+    <section class="card" aria-label="Select your live mood">
+      <h2>Your Current Mood (Updates Group AI)</h2>
+      <div id="mobile-mood-grid" class="mood-grid"></div>
+    </section>
+
+    <section class="card" aria-label="Fire TV remote and playback">
+      <h2>TV Remote &amp; Synced Playback</h2>
+      <div class="dpad-cluster">
+        <button type="button" class="remote-btn" data-dir="left" aria-label="Previous title on TV">◀ Prev</button>
+        <button type="button" class="remote-btn primary" data-dir="select" aria-label="Launch selected title on TV">▶ Launch</button>
+        <button type="button" class="remote-btn" data-dir="right" aria-label="Next title on TV">Next ▶</button>
+        <button type="button" class="remote-btn" data-dir="back" aria-label="Close TV player">↩ Back</button>
+      </div>
+      <div class="playback-bar">
+        <button type="button" id="mobile-play-btn" class="secondary-btn">▶ / ⏸ Play-Pause</button>
+        <span id="mobile-now-playing" class="now-playing-label">Ready</span>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Vote on group recommendations">
+      <h2>Group AI Picks — Vote Next Up</h2>
+      <ul id="mobile-group-picks" class="picks-list"></ul>
+    </section>
+
+    <section class="card" aria-label="Live reactions and party chat">
+      <h2>Live Reactions &amp; Party Chat</h2>
+      <div class="reaction-row">
+        <button type="button" class="react-btn" data-emoji="🔥" aria-label="Send fire reaction">🔥</button>
+        <button type="button" class="react-btn" data-emoji="😂" aria-label="Send laugh reaction">😂</button>
+        <button type="button" class="react-btn" data-emoji="🤯" aria-label="Send mind blown reaction">🤯</button>
+        <button type="button" class="react-btn" data-emoji="🍿" aria-label="Send popcorn reaction">🍿</button>
+        <button type="button" class="react-btn" data-emoji="😭" aria-label="Send emotional reaction">😭</button>
+      </div>
+      <ul id="mobile-chat-list" class="chat-list" aria-live="polite"></ul>
+      <form id="mobile-chat-form" class="chat-form">
+        <label for="mobile-chat-input" class="sr-only">Type message to Fire TV</label>
+        <input type="text" id="mobile-chat-input" placeholder="Say something on the TV screen..." maxlength="200">
+        <button type="submit" class="primary-btn">Send</button>
+      </form>
+    </section>
+  </main>
+
+  <script type="module" src="/mobile.js"></script>
+</body>
+</html>
