@@ -4,9 +4,9 @@
 
 **AI-driven personalized cross-OTT content discovery & real-time social watch-party experience for Fire TV.**
 
+[![CI](https://github.com/anushka-n2204/campfire-ott/actions/workflows/ci.yml/badge.svg)](https://github.com/anushka-n2204/campfire-ott/actions/workflows/ci.yml)
 [![Node.js](https://img.shields.io/badge/Node.js-20%2B-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
 [![WebSockets](https://img.shields.io/badge/Sync-WebSockets-0ea5e9)](https://github.com/websockets/ws)
-[![Tests](https://img.shields.io/badge/Tests-7%2F7%20Passing-22c55e)](#testing)
 [![Repo](https://img.shields.io/badge/GitHub-campfire--ott-f97316?logo=github)](https://github.com/anushka-n2204/campfire-ott)
 
 *Gather around one screen—blending mood, past viewing behavior, time of day, and group consensus across Prime Video, Netflix, Hulu, and YouTube.*
@@ -22,6 +22,14 @@ Choosing what to watch on TV—especially with friends or family—breaks down i
 2. **Clunky Living-Room Social UX:** Typing chat messages or coordinating "what should we all watch?" with a TV remote is frustrating.
 
 **Campfire OTT** solves both by pairing a **10-foot Fire TV interface** with an **AI contextual recommendation engine** and a **Mobile Second-Screen Companion** connected over WebSockets.
+
+---
+
+## 📸 Preview
+
+| Fire TV 10-Foot UI | Mobile Second-Screen Companion |
+| :---: | :---: |
+| ![Campfire OTT Fire TV UI](docs/tv_preview.png) | ![Campfire OTT Mobile Companion](docs/mobile_preview.png) |
 
 ---
 
