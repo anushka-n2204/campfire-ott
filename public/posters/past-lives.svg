@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420">
+  <defs>
+    <linearGradient id="twilight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="55%" stop-color="#4338ca"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="420" fill="url(#twilight)"/>
+  <!-- Moon / streetlight glow -->
+  <circle cx="480" cy="105" r="36" fill="#e0e7ff" opacity="0.85"/>
+  <!-- Suspension bridge silhouette -->
+  <path d="M0 245 Q160 205 320 245 Q480 205 640 245" fill="none" stroke="#c7d2fe" stroke-width="3" opacity="0.7"/>
+  <rect x="152" y="160" width="14" height="125" fill="#1e1b4b"/>
+  <rect x="472" y="160" width="14" height="125" fill="#1e1b4b"/>
+  <!-- City skyline -->
+  <path d="M0 285 L0 235 L42 235 L42 210 L85 210 L85 250 L130 250 L130 225 L195 225 L195 255 L260 255 L260 215 L310 215 L310 250 L380 250 L380 205 L440 205 L440 245 L525 245 L525 220 L585 220 L585 250 L640 250 L640 285 Z" fill="#0f172a"/>
+  <!-- Water reflection & silhouettes -->
+  <rect x="0" y="285" width="640" height="135" fill="#090d16"/>
+  <g fill="#c7d2fe" opacity="0.3">
+    <rect x="154" y="295" width="10" height="65" rx="4"/>
+    <rect x="474" y="295" width="10" height="65" rx="4"/>
+    <ellipse cx="480" cy="340" rx="45" ry="6"/>
+  </g>
+  <!-- Two figures -->
+  <circle cx="290" cy="246" r="10" fill="#e0e7ff"/>
+  <path d="M276 285 C278 260 302 260 304 285 Z" fill="#e0e7ff"/>
+  <circle cx="348" cy="248" r="9.5" fill="#c7d2fe"/>
+  <path d="M335 285 C337 262 359 262 361 285 Z" fill="#c7d2fe"/>
+</svg>

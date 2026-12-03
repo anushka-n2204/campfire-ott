@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420">
+  <defs>
+    <linearGradient id="desert" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0c4a6e"/>
+      <stop offset="52%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="420" fill="url(#desert)"/>
+  <circle cx="430" cy="145" r="64" fill="#fef08a" opacity="0.9"/>
+  <!-- Sahara dunes -->
+  <path d="M0 265 Q180 215 350 260 T640 245 L640 420 L0 420 Z" fill="#b45309"/>
+  <path d="M0 305 Q210 250 420 300 T640 290 L640 420 L0 420 Z" fill="#78350f"/>
+  <!-- Tire tracks -->
+  <path d="M90 420 Q230 350 340 295" fill="none" stroke="#451a03" stroke-width="8" stroke-dasharray="14 8"/>
+  <path d="M135 420 Q260 355 360 298" fill="none" stroke="#451a03" stroke-width="8" stroke-dasharray="14 8"/>
+  <!-- Car silhouette -->
+  <g transform="translate(260 245)">
+    <path d="M15 34 L40 14 L125 14 L158 32 L175 42 L5 42 Z" fill="#0f172a"/>
+    <circle cx="42" cy="44" r="14" fill="#090d16" stroke="#f59e0b" stroke-width="4"/>
+    <circle cx="140" cy="44" r="14" fill="#090d16" stroke="#f59e0b" stroke-width="4"/>
+  </g>
+</svg>

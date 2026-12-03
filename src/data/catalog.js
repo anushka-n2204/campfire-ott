@@ -1,10 +1,8 @@
 export const OTT_PLATFORMS = {
-  prime: { id: 'prime', name: 'Prime Video', color: '#00A8E1', badge: 'PRIME' },
-  netflix: { id: 'netflix', name: 'Netflix', color: '#E50914', badge: 'NETFLIX' },
-  disney: { id: 'disney', name: 'Disney+', color: '#113CCF', badge: 'DISNEY+' },
-  apple: { id: 'apple', name: 'Apple TV+', color: '#A3AAAE', badge: 'APPLE TV+' },
-  hulu: { id: 'hulu', name: 'Hulu', color: '#1CE783', badge: 'HULU' },
-  youtube: { id: 'youtube', name: 'YouTube', color: '#FF0033', badge: 'YOUTUBE' }
+  prime: { id: 'prime', name: 'Prime Video', color: '#00A8E1', badge: 'PRIME', logoUrl: '/logos/prime.svg' },
+  netflix: { id: 'netflix', name: 'Netflix', color: '#E50914', badge: 'NETFLIX', logoUrl: '/logos/netflix.svg' },
+  hulu: { id: 'hulu', name: 'Hulu', color: '#1CE783', badge: 'HULU', logoUrl: '/logos/hulu.svg' },
+  youtube: { id: 'youtube', name: 'YouTube', color: '#FF0033', badge: 'YOUTUBE', logoUrl: '/logos/youtube.svg' }
 };
 
 export const MOODS = [
@@ -17,7 +15,7 @@ export const MOODS = [
   { id: 'melancholy', label: 'Reflective & Indie', icon: '🌙', description: 'Emotional, atmospheric, slow cinema' }
 ];
 
-export const CATALOG = [
+export const RAW_CATALOG = [
   {
     id: 'fallout',
     title: 'Fallout',
@@ -39,29 +37,6 @@ export const CATALOG = [
       { time: 0, label: 'Vault 33 Opening Celebration', caption: 'Warm 1950s retro-futurism before everything turns upside down.' },
       { time: 30, label: 'Crossing Into the Wasteland', caption: 'Lucy steps onto the surface for the first time.' },
       { time: 60, label: 'Filly Market Standoff', caption: 'The Ghoul, Maximus, and Lucy cross paths.' }
-    ]
-  },
-  {
-    id: 'severance',
-    title: 'Severance',
-    year: 2022,
-    type: 'Series',
-    platform: 'apple',
-    genres: ['Sci-Fi', 'Thriller', 'Mystery'],
-    moods: ['curious', 'thrilled'],
-    idealTimeOfDay: ['evening', 'late_night'],
-    durationMinutes: 50,
-    pacing: 'measured',
-    rating: 8.7,
-    maturity: 'TV-MA',
-    accent: '#38bdf8',
-    tagline: 'Your work self and home self never meet—until the walls crack.',
-    synopsis: 'Employees at Lumon Industries undergo a surgical procedure separating work memories from personal memories.',
-    deepLink: 'tv.apple.com://watch/severance',
-    scenes: [
-      { time: 0, label: 'The Orientation Table', caption: 'Five questions in an eerily sterile conference room.' },
-      { time: 30, label: 'Macrodata Refinement Floor', caption: 'Endless white hallways and mysterious numbers.' },
-      { time: 60, label: 'Music Dance Experience', caption: 'An unsettlingly cheerful corporate reward.' }
     ]
   },
   {
@@ -88,29 +63,6 @@ export const CATALOG = [
     ]
   },
   {
-    id: 'ted-lasso',
-    title: 'Ted Lasso',
-    year: 2021,
-    type: 'Series',
-    platform: 'apple',
-    genres: ['Comedy', 'Sports', 'Feel-Good'],
-    moods: ['cozy', 'funny', 'chill'],
-    idealTimeOfDay: ['morning', 'afternoon', 'evening', 'late_night'],
-    durationMinutes: 30,
-    pacing: 'medium',
-    rating: 8.8,
-    maturity: 'TV-MA',
-    accent: '#22c55e',
-    tagline: 'Relentless optimism, biscuits with the boss, and heart.',
-    synopsis: 'An American college football coach is hired to manage an English Premier League club despite zero soccer experience.',
-    deepLink: 'tv.apple.com://watch/ted-lasso',
-    scenes: [
-      { time: 0, label: 'Biscuits With the Boss', caption: 'Ted brings homemade shortbread to Rebecca.' },
-      { time: 30, label: 'The Locker Room BELIEVE Sign', caption: 'Small gestures shifting team morale.' },
-      { time: 60, label: 'Be Curious, Not Judgmental', caption: 'A darts match that changes the room.' }
-    ]
-  },
-  {
     id: 'spider-verse',
     title: 'Spider-Man: Across the Spider-Verse',
     year: 2023,
@@ -131,29 +83,6 @@ export const CATALOG = [
       { time: 0, label: 'Gwen on Earth-65', caption: 'Watercolor skies and drumming angst.' },
       { time: 30, label: 'Mumbattan Chase', caption: 'High-energy comic panels exploding in motion.' },
       { time: 60, label: 'Spider-Society Confrontation', caption: 'Hundreds of Spider-heroes in pursuit.' }
-    ]
-  },
-  {
-    id: 'andor',
-    title: 'Andor',
-    year: 2022,
-    type: 'Series',
-    platform: 'disney',
-    genres: ['Sci-Fi', 'Thriller', 'Drama'],
-    moods: ['thrilled', 'curious', 'melancholy'],
-    idealTimeOfDay: ['evening', 'late_night'],
-    durationMinutes: 48,
-    pacing: 'measured',
-    rating: 8.4,
-    maturity: 'TV-14',
-    accent: '#ef4444',
-    tagline: 'Grounded rebellion espionage with razor-sharp tension.',
-    synopsis: 'Cassian Andor transforms from cynical survivor into a committed operative in a growing rebellion.',
-    deepLink: 'disneyplus://watch/andor',
-    scenes: [
-      { time: 0, label: 'Rain on Morlana One', caption: 'Noir-lit streets and impossible choices.' },
-      { time: 30, label: 'The Aldhani Heist', caption: 'The Eye illuminates the sky as the vault opens.' },
-      { time: 60, label: 'One Way Out', caption: 'Narkina 5 rises together.' }
     ]
   },
   {
@@ -249,29 +178,6 @@ export const CATALOG = [
     ]
   },
   {
-    id: 'inside-out-2',
-    title: 'Inside Out 2',
-    year: 2024,
-    type: 'Movie',
-    platform: 'disney',
-    genres: ['Animation', 'Comedy', 'Family'],
-    moods: ['cozy', 'funny', 'chill'],
-    idealTimeOfDay: ['morning', 'afternoon', 'evening'],
-    durationMinutes: 96,
-    pacing: 'medium',
-    rating: 7.7,
-    maturity: 'PG',
-    accent: '#fb923c',
-    tagline: 'Big feelings, crowd-pleasing laughs, and easy group harmony.',
-    synopsis: 'Teenager Riley’s mind headquarters undergoes sudden demolition to make room for brand new emotions.',
-    deepLink: 'disneyplus://watch/inside-out-2',
-    scenes: [
-      { time: 0, label: 'Headquarters Renovation', caption: 'Anxiety arrives with oversized luggage.' },
-      { time: 30, label: 'The Vault of Secrets', caption: 'Nostalgia and forgotten memories.' },
-      { time: 60, label: 'Sense of Self', caption: 'Finding balance on the ice rink.' }
-    ]
-  },
-  {
     id: 'only-murders',
     title: 'Only Murders in the Building',
     year: 2023,
@@ -341,3 +247,8 @@ export const CATALOG = [
     ]
   }
 ];
+
+export const CATALOG = RAW_CATALOG.map((item) => ({
+  ...item,
+  posterUrl: `/posters/${item.id}.svg`
+}));

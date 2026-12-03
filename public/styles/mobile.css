@@ -207,6 +207,20 @@ button {
   font-size: 0.86rem;
 }
 
+.pick-left {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.pick-logo {
+  width: 28px;
+  height: 20px;
+  border-radius: 4px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
 .pick-meta {
   display: block;
   font-size: 0.75rem;

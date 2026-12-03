@@ -46,6 +46,7 @@ const els = {
   valTime: document.getElementById('val-time'),
   heroWatermark: document.getElementById('hero-watermark'),
   heroPosterTitle: document.getElementById('hero-poster-title'),
+  heroPosterImg: document.getElementById('hero-poster-img'),
   heroWatchBtn: document.getElementById('hero-watch-btn'),
   heroVoteBtn: document.getElementById('hero-vote-btn'),
   heroLikeBtn: document.getElementById('hero-like-btn'),
@@ -65,6 +66,7 @@ const els = {
   playerDeeplink: document.getElementById('player-deeplink'),
   playerSceneLabel: document.getElementById('player-scene-label'),
   playerSceneCaption: document.getElementById('player-scene-caption'),
+  playerStageImg: document.getElementById('player-stage-img'),
   playerStatePill: document.getElementById('player-state-pill'),
   playerPlayToggle: document.getElementById('player-play-toggle'),
   playerBackBtn: document.getElementById('player-back-btn'),
@@ -120,6 +122,24 @@ function renderMoods() {
   }
 }
 
+function createPlatformLogoImg(platformInfo, className = 'platform-logo') {
+  const img = document.createElement('img');
+  img.className = className;
+  img.src = platformInfo.logoUrl || `/logos/${platformInfo.id}.svg`;
+  img.alt = '';
+  img.width = 24;
+  img.height = 16;
+  return img;
+}
+
+function renderPlatformBadge(el, platformInfo) {
+  el.replaceChildren(
+    createPlatformLogoImg(platformInfo),
+    document.createTextNode(platformInfo.badge)
+  );
+  el.style.setProperty('--platform-color', platformInfo.color);
+}
+
 function renderPlatforms() {
   els.platformRail.replaceChildren();
   const entries = [{ id: 'all', name: 'All OTTs' }, ...Object.values(state.platforms)];
@@ -127,7 +147,11 @@ function renderPlatforms() {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = `chip-btn${state.platformFilter === plat.id ? ' active' : ''}`;
-    btn.textContent = plat.name;
+    if (plat.logoUrl) {
+      btn.append(createPlatformLogoImg(plat, 'chip-logo'), document.createTextNode(plat.name));
+    } else {
+      btn.textContent = plat.name;
+    }
     btn.addEventListener('click', () => {
       state.platformFilter = plat.id;
       renderPlatforms();
@@ -137,9 +161,23 @@ function renderPlatforms() {
   }
 }
 
+const ALL_OTTS_VIBE = '#52525b';
+
+function applyVibeColor(overrideColor) {
+  const color = overrideColor || (
+    state.platformFilter !== 'all'
+      ? state.platforms[state.platformFilter]?.color
+      : ALL_OTTS_VIBE
+  );
+  if (color) {
+    document.documentElement.style.setProperty('--hero-accent', color);
+  }
+}
+
 function renderHeroAndRail() {
   const recs = state.recommendations;
   if (!recs.length) {
+    applyVibeColor();
     els.heroTitle.textContent = 'No titles match this OTT filter';
     els.heroTagline.textContent = 'Try switching back to All OTTs or picking another mood.';
     els.heroSynopsis.textContent = '';
@@ -151,17 +189,21 @@ function renderHeroAndRail() {
   const active = recs[state.selectedIndex];
   const { title, platformInfo, totalScore, breakdown, reasons } = active;
 
-  document.documentElement.style.setProperty('--hero-accent', title.accent || '#38bdf8');
+  applyVibeColor();
 
-  els.heroPlatformBadge.textContent = platformInfo.badge;
-  els.heroPlatformBadge.style.setProperty('--platform-color', platformInfo.color);
+  renderPlatformBadge(els.heroPlatformBadge, platformInfo);
   els.heroMatchBadge.textContent = `${totalScore}% Match`;
   els.heroSpecs.textContent = `${title.type} • ${title.year} • ${title.durationMinutes}m • ★ ${title.rating}`;
   els.heroTitle.textContent = title.title;
   els.heroTagline.textContent = title.tagline;
   els.heroSynopsis.textContent = title.synopsis;
-  els.heroWatermark.textContent = platformInfo.badge;
+  els.heroWatermark.replaceChildren(
+    createPlatformLogoImg(platformInfo, 'poster-watermark-logo'),
+    document.createTextNode(` ${platformInfo.name}`)
+  );
   els.heroPosterTitle.textContent = title.title;
+  els.heroPosterImg.src = title.posterUrl || `/posters/${title.id}.svg`;
+  els.heroPosterImg.alt = `Artwork for ${title.title}`;
 
   els.heroReasons.replaceChildren();
   for (const r of reasons) {
@@ -189,14 +231,21 @@ function renderHeroAndRail() {
 
     const platBadge = document.createElement('span');
     platBadge.className = 'platform-badge';
-    platBadge.textContent = rec.platformInfo.badge;
-    platBadge.style.setProperty('--platform-color', rec.platformInfo.color);
+    renderPlatformBadge(platBadge, rec.platformInfo);
 
     const scoreBadge = document.createElement('span');
     scoreBadge.className = 'match-badge';
     scoreBadge.textContent = `${rec.totalScore}%`;
 
     top.append(platBadge, scoreBadge);
+
+    const thumb = document.createElement('img');
+    thumb.className = 'rail-card-thumb';
+    thumb.src = rec.title.posterUrl || `/posters/${rec.title.id}.svg`;
+    thumb.alt = `Artwork for ${rec.title.title}`;
+    thumb.width = 320;
+    thumb.height = 180;
+    thumb.loading = 'lazy';
 
     const h3 = document.createElement('h3');
     h3.textContent = rec.title.title;
@@ -209,7 +258,7 @@ function renderHeroAndRail() {
     reason.className = 'rail-card-reason';
     reason.textContent = rec.reasons[0] || '';
 
-    li.append(top, h3, meta, reason);
+    li.append(thumb, top, h3, meta, reason);
     li.addEventListener('click', () => {
       state.selectedIndex = index;
       renderHeroAndRail();
@@ -309,9 +358,11 @@ function syncPlayerView() {
   const plat = state.platforms[titleObj.platform];
 
   els.playerDialogTitle.textContent = titleObj.title;
-  els.playerOttBadge.textContent = plat.badge;
-  els.playerOttBadge.style.setProperty('--platform-color', plat.color);
+  renderPlatformBadge(els.playerOttBadge, plat);
   els.playerDeeplink.textContent = titleObj.deepLink;
+  els.playerStageImg.src = titleObj.posterUrl || `/posters/${titleObj.id}.svg`;
+  els.playerStageImg.alt = `Scene backdrop for ${titleObj.title}`;
+  applyVibeColor(plat.color);
 
   const t = playback.currentTime;
   const scenes = titleObj.scenes || [];
@@ -506,7 +557,7 @@ function wireEvents() {
     });
     const data = await res.json();
     if (data.insight) {
-      els.aiSourceBadge.textContent = data.insight.source === 'gemini-ai' ? 'Gemini AI' : 'FirePulse AI';
+      els.aiSourceBadge.textContent = data.insight.source === 'gemini-ai' ? 'Gemini AI' : 'Campfire AI';
       els.aiSummaryText.textContent = data.insight.summary;
       if (data.insight.mood) {
         state.activeMood = data.insight.mood;
@@ -585,6 +636,11 @@ function wireEvents() {
 
   els.playerScrubber.addEventListener('change', () => {
     sendWs({ type: 'playback_control', action: 'seek', time: Number(els.playerScrubber.value) });
+  });
+
+  els.playerDialog.addEventListener('close', () => {
+    els.playerDialog.returnValue = '';
+    applyVibeColor();
   });
 
   // D-pad remote keyboard navigation

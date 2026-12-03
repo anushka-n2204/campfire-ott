@@ -46,13 +46,13 @@ test('getPersonalizedRecommendations shifts top picks by mood and time of day', 
 
 test('applyBehaviorFeedback adjusts profile genre affinities and rankings', () => {
   const profile = structuredClone(INITIAL_PROFILES[0]);
-  const before = profile.preferredGenres['Sports'] ?? 0.5;
-  applyBehaviorFeedback(profile, 'ted-lasso', 'like');
-  const after = profile.preferredGenres['Sports'];
+  const before = profile.preferredGenres['Food'] ?? 0.5;
+  applyBehaviorFeedback(profile, 'chef-show', 'like');
+  const after = profile.preferredGenres['Food'];
   assert.ok(after > before);
 
-  applyBehaviorFeedback(profile, 'ted-lasso', 'skip');
-  assert.ok(profile.preferredGenres['Sports'] < after);
+  applyBehaviorFeedback(profile, 'chef-show', 'skip');
+  assert.ok(profile.preferredGenres['Food'] < after);
 });
 
 test('getGroupConsensusRecommendations balances multiple viewers and moods', () => {

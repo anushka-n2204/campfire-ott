@@ -340,7 +340,7 @@ if (isMain) {
   const port = Number(process.env.PORT || 3000);
   const { server } = createFireTVApp();
   server.listen(port, () => {
-    console.log(`FirePulse TV server running at http://localhost:${port}`);
+    console.log(`Campfire OTT server running at http://localhost:${port}`);
     console.log(`Mobile Companion UI available at http://localhost:${port}/mobile.html?room=FIRE-42`);
   });
 }

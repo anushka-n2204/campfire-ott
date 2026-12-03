@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="60%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#7c2d12"/>
+    </linearGradient>
+    <radialGradient id="flameGlow" cx="50%" cy="68%" r="45%">
+      <stop offset="0%" stop-color="#fb923c" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="420" fill="url(#bg)"/>
+  <circle cx="320" cy="270" r="170" fill="url(#flameGlow)"/>
+  <!-- Steam waves -->
+  <path d="M250 185 Q235 145 255 110 Q272 80 252 50" fill="none" stroke="#93c5fd" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+  <path d="M320 175 Q340 135 318 98 Q300 68 324 38" fill="none" stroke="#bae6fd" stroke-width="4" stroke-linecap="round" opacity="0.65"/>
+  <path d="M390 185 Q372 145 392 110 Q408 80 388 52" fill="none" stroke="#93c5fd" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+  <!-- Chef knife silhouette -->
+  <g transform="translate(320 175) rotate(-28)">
+    <path d="M-150 -16 L55 -16 C115 -16 145 8 155 24 L-150 24 Z" fill="#e2e8f0"/>
+    <rect x="-220" y="-8" width="72" height="22" rx="6" fill="#090d16" stroke="#38bdf8" stroke-width="2"/>
+  </g>
+  <!-- Burner flames -->
+  <g fill="#f97316">
+    <path d="M210 340 Q225 290 245 340 Z"/>
+    <path d="M255 340 Q280 265 305 340 Z" fill="#fb923c"/>
+    <path d="M300 340 Q325 250 350 340 Z" fill="#fde047"/>
+    <path d="M345 340 Q370 270 395 340 Z" fill="#fb923c"/>
+    <path d="M395 340 Q415 295 435 340 Z"/>
+  </g>
+  <rect x="170" y="340" width="300" height="18" rx="9" fill="#0f172a" stroke="#475569" stroke-width="2"/>
+</svg>

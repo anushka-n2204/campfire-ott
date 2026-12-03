@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420">
+  <defs>
+    <linearGradient id="warm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="65%" stop-color="#78350f"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="420" fill="url(#warm)"/>
+  <circle cx="320" cy="180" r="130" fill="#fbbf24" fill-opacity="0.16"/>
+  <!-- Rising steam -->
+  <path d="M265 180 C245 140 285 110 265 75" fill="none" stroke="#fef3c7" stroke-width="5" stroke-linecap="round" opacity="0.7"/>
+  <path d="M320 170 C300 125 345 95 325 55" fill="none" stroke="#fef3c7" stroke-width="6" stroke-linecap="round" opacity="0.85"/>
+  <path d="M375 180 C355 140 395 110 375 75" fill="none" stroke="#fef3c7" stroke-width="5" stroke-linecap="round" opacity="0.7"/>
+  <!-- Ramen bowl & chopsticks -->
+  <line x1="210" y1="150" x2="435" y2="120" stroke="#fde68a" stroke-width="7" stroke-linecap="round"/>
+  <line x1="215" y1="168" x2="440" y2="146" stroke="#fcd34d" stroke-width="6" stroke-linecap="round"/>
+  <path d="M195 210 L445 210 C438 295 390 328 320 328 C250 328 202 295 195 210 Z" fill="#0f172a" stroke="#f59e0b" stroke-width="5"/>
+  <rect x="260" y="326" width="120" height="16" rx="6" fill="#f59e0b"/>
+  <!-- Sizzle sparks -->
+  <circle cx="170" cy="240" r="5" fill="#fde047"/>
+  <circle cx="475" cy="230" r="6" fill="#fb923c"/>
+  <circle cx="450" cy="180" r="4" fill="#fef08a"/>
+</svg>

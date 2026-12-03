@@ -30,7 +30,7 @@ test('HTTP APIs bootstrap, recommend, create room, and record feedback', async (
     const fbRes = await fetch(`${baseUrl}/api/feedback`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ profileId: 'anushka', titleId: 'ted-lasso', action: 'like' })
+      body: JSON.stringify({ profileId: 'anushka', titleId: 'chef-show', action: 'like' })
     });
     assert.equal(fbRes.status, 200);
 
@@ -47,6 +47,12 @@ test('HTTP APIs bootstrap, recommend, create room, and record feedback', async (
     assert.equal(tvPage.status, 200);
     const mobilePage = await fetch(`${baseUrl}/mobile.html`);
     assert.equal(mobilePage.status, 200);
+    const posterRes = await fetch(`${baseUrl}/posters/fallout.svg`);
+    assert.equal(posterRes.status, 200);
+    assert.equal(posterRes.headers.get('content-type'), 'image/svg+xml');
+    const logoRes = await fetch(`${baseUrl}/logos/prime.svg`);
+    assert.equal(logoRes.status, 200);
+    assert.equal(logoRes.headers.get('content-type'), 'image/svg+xml');
 
     const conciergeRes = await fetch(`${baseUrl}/api/ai-concierge`, {
       method: 'POST',
@@ -101,7 +107,7 @@ test('WebSocket watch party syncs playback, reactions, and votes between two cli
     const playbackSynced = new Promise((resolve) => {
       phoneClient.on('message', (raw) => {
         const msg = JSON.parse(raw.toString('utf8'));
-        if (msg.type === 'room_state' && msg.room.playback.playing === true && msg.room.playback.titleId === 'ted-lasso') {
+        if (msg.type === 'room_state' && msg.room.playback.playing === true && msg.room.playback.titleId === 'chef-show') {
           resolve(msg.room);
         }
       });
@@ -112,12 +118,12 @@ test('WebSocket watch party syncs playback, reactions, and votes between two cli
         type: 'playback_control',
         roomCode: 'FIRE-42',
         action: 'load',
-        titleId: 'ted-lasso'
+        titleId: 'chef-show'
       })
     );
 
     const syncedRoom = await playbackSynced;
-    assert.equal(syncedRoom.playback.titleId, 'ted-lasso');
+    assert.equal(syncedRoom.playback.titleId, 'chef-show');
     assert.equal(syncedRoom.playback.playing, true);
   } finally {
     tvClient.close();

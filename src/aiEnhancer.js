@@ -16,7 +16,7 @@ function buildPromptPayload({ promptText, timeOfDay, participants, topCandidates
     ? `Watch party members: ${participants.map((p) => `${p.name} (mood: ${p.mood})`).join(', ')}`
     : 'Solo Fire TV viewer';
 
-  return `You are FirePulse AI, a concise Fire TV content concierge.
+  return `You are Campfire AI, a concise Fire TV content concierge.
 Context: ${groupDesc}. Time of day: ${timeOfDay}.
 User request: "${promptText || 'Surprise me based on my mood and time of day'}"
 

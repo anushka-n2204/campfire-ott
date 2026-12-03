@@ -4,7 +4,7 @@ export const INITIAL_PROFILES = [
     name: 'Anushka',
     avatar: '👩🏽‍💻',
     color: '#38bdf8',
-    subscriptions: ['prime', 'netflix', 'disney', 'youtube'],
+    subscriptions: ['prime', 'netflix', 'youtube'],
     preferredGenres: {
       'Sci-Fi': 0.92,
       Mystery: 0.85,
@@ -15,7 +15,7 @@ export const INITIAL_PROFILES = [
     },
     moodBias: { curious: 0.9, chill: 0.75, thrilled: 0.7 },
     history: [
-      { titleId: 'severance', action: 'completed', completion: 1.0, liked: true },
+      { titleId: 'only-murders', action: 'completed', completion: 1.0, liked: true },
       { titleId: 'kurzgesagt-universe', action: 'rewatched', completion: 1.0, liked: true },
       { titleId: 'f1-drive', action: 'skipped', completion: 0.15, liked: false }
     ]
@@ -46,7 +46,7 @@ export const INITIAL_PROFILES = [
     name: 'Maya',
     avatar: '🍿',
     color: '#ec4899',
-    subscriptions: ['netflix', 'disney', 'apple', 'youtube'],
+    subscriptions: ['netflix', 'hulu', 'youtube'],
     preferredGenres: {
       Animation: 0.92,
       'Feel-Good': 0.9,
@@ -57,9 +57,9 @@ export const INITIAL_PROFILES = [
     },
     moodBias: { cozy: 0.95, funny: 0.85, melancholy: 0.75 },
     history: [
-      { titleId: 'ted-lasso', action: 'rewatched', completion: 1.0, liked: true },
-      { titleId: 'inside-out-2', action: 'completed', completion: 1.0, liked: true },
-      { titleId: 'andor', action: 'skipped', completion: 0.25, liked: false }
+      { titleId: 'chef-show', action: 'rewatched', completion: 1.0, liked: true },
+      { titleId: 'spider-verse', action: 'completed', completion: 1.0, liked: true },
+      { titleId: 'f1-drive', action: 'skipped', completion: 0.25, liked: false }
     ]
   }
 ];

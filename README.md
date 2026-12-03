@@ -9,7 +9,7 @@
 [![Tests](https://img.shields.io/badge/Tests-7%2F7%20Passing-22c55e)](#testing)
 [![Repo](https://img.shields.io/badge/GitHub-campfire--ott-f97316?logo=github)](https://github.com/anushka-n2204/campfire-ott)
 
-*Gather around one screen—blending mood, past viewing behavior, time of day, and group consensus across Prime Video, Netflix, Disney+, Apple TV+, Hulu, and YouTube.*
+*Gather around one screen—blending mood, past viewing behavior, time of day, and group consensus across Prime Video, Netflix, Hulu, and YouTube.*
 
 </div>
 
@@ -29,7 +29,7 @@ Choosing what to watch on TV—especially with friends or family—breaks down i
 
 | Capability | What It Does | Implementation |
 | :--- | :--- | :--- |
-| **Mood + Behavior + Time AI** | Ranks titles across 6 OTT platforms using watch history (completions, rewatches, skips), active mood chips or natural-language prompts, and time-of-day context (`morning`, `afternoon`, `evening`, `late_night`). | [`src/recommender.js`](src/recommender.js) |
+| **Mood + Behavior + Time AI** | Ranks titles across 4 OTT platforms using watch history (completions, rewatches, skips), active mood chips or natural-language prompts, and time-of-day context (`morning`, `afternoon`, `evening`, `late_night`). | [`src/recommender.js`](src/recommender.js) |
 | **Fairness-Aware Group Blend** | Combines arithmetic + geometric means across all watch-party participants so one loud preference doesn't steamroll the group, while surfacing shared OTT subscription coverage. | [`getGroupConsensusRecommendations`](src/recommender.js) |
 | **Optional Gemini AI Concierge** | Enhances natural-language mood queries with conversational reasoning via `.env` (`GEMINI_API_KEY`), with seamless fallback to the deterministic local engine. | [`src/aiEnhancer.js`](src/aiEnhancer.js) |
 | **Synced Cross-OTT Watch Party** | Real-time WebSocket room state (`FIRE-42` pre-seeded) syncing `load`, `play`, `pause`, `seek`, floating emoji reactions, live chat toasts, and **Vote Next Up** polls. | [`src/roomManager.js`](src/roomManager.js) |

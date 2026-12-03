@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420">
+  <defs>
+    <linearGradient id="deco" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4c0519"/>
+      <stop offset="60%" stop-color="#881337"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="420" fill="url(#deco)"/>
+  <!-- Arconia arched windows -->
+  <g fill="#090d16" stroke="#fbbf24" stroke-width="3">
+    <path d="M110 380 L110 175 A60 60 0 0 1 230 175 L230 380 Z"/>
+    <path d="M260 380 L260 155 A60 60 0 0 1 380 155 L380 380 Z"/>
+    <path d="M410 380 L410 175 A60 60 0 0 1 530 175 L530 380 Z"/>
+  </g>
+  <!-- Lit apartment windows -->
+  <rect x="145" y="190" width="50" height="65" rx="4" fill="#fde68a" opacity="0.7"/>
+  <rect x="445" y="190" width="50" height="65" rx="4" fill="#fda4af" opacity="0.6"/>
+  <!-- Vintage podcast microphone -->
+  <g transform="translate(320 225)">
+    <rect x="-26" y="-75" width="52" height="84" rx="26" fill="#e2e8f0" stroke="#fbbf24" stroke-width="4"/>
+    <line x1="-22" y1="-48" x2="22" y2="-48" stroke="#0f172a" stroke-width="3"/>
+    <line x1="-22" y1="-34" x2="22" y2="-34" stroke="#0f172a" stroke-width="3"/>
+    <line x1="-22" y1="-20" x2="22" y2="-20" stroke="#0f172a" stroke-width="3"/>
+    <path d="M-38 -25 C-38 28 38 28 38 -25" fill="none" stroke="#fbbf24" stroke-width="5"/>
+    <line x1="0" y1="15" x2="0" y2="75" stroke="#fbbf24" stroke-width="6"/>
+    <rect x="-32" y="72" width="64" height="10" rx="5" fill="#fbbf24"/>
+  </g>
+</svg>

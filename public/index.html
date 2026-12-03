@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FirePulse TV — AI Cross-OTT &amp; Social Watch Experience</title>
+  <title>Campfire OTT — AI Cross-OTT &amp; Social Watch Experience</title>
   <link rel="stylesheet" href="/styles/tv.css">
 </head>
 <body>
@@ -13,7 +13,7 @@
     <div class="brand">
       <span class="brand-mark" aria-hidden="true">🔥</span>
       <div>
-        <h1>FirePulse TV</h1>
+        <h1>Campfire OTT</h1>
         <p class="brand-sub">AI Mood Engine &amp; Cross-OTT Social Hub</p>
       </div>
     </div>
@@ -50,12 +50,12 @@
 
       <search class="ai-search-wrap">
         <form id="ai-prompt-form" class="ai-prompt-form">
-          <label for="ai-prompt-input" class="sr-only">Ask FirePulse AI what to watch</label>
+          <label for="ai-prompt-input" class="sr-only">Ask Campfire AI what to watch</label>
           <input
             type="search"
             id="ai-prompt-input"
             class="ai-prompt-input"
-            placeholder="Ask FirePulse AI: e.g. 'something funny and quick after a long day'"
+            placeholder="Ask Campfire AI: e.g. 'something funny and quick after a long day'"
             autocomplete="off"
           >
           <button type="submit" class="tv-primary-btn">Ask AI</button>
@@ -65,7 +65,7 @@
       <div class="platform-rail" id="platform-rail" role="group" aria-label="Filter by OTT platform"></div>
 
       <div id="ai-concierge-banner" class="ai-concierge-banner" aria-live="polite">
-        <span class="ai-badge" id="ai-source-badge">FirePulse AI</span>
+        <span class="ai-badge" id="ai-source-badge">Campfire AI</span>
         <p id="ai-summary-text">Blending mood, watch history, and time of day across your OTT platforms...</p>
       </div>
     </section>
@@ -112,8 +112,18 @@
             </div>
           </div>
 
-          <div class="hero-visual" aria-hidden="true">
+          <div class="hero-visual">
             <div class="poster-art" id="hero-poster">
+              <img
+                id="hero-poster-img"
+                class="poster-img"
+                src="/posters/fallout.svg"
+                alt="Artwork for Fallout"
+                width="640"
+                height="420"
+                fetchpriority="high"
+              >
+              <div class="poster-scrim" aria-hidden="true"></div>
               <span class="poster-platform-watermark" id="hero-watermark">PRIME</span>
               <span class="poster-title-art" id="hero-poster-title">Title</span>
             </div>
@@ -184,6 +194,7 @@
       </header>
 
       <div class="player-stage" id="player-stage">
+        <img id="player-stage-img" class="player-stage-img" src="/posters/fallout.svg" alt="" width="640" height="420">
         <div class="stage-visual">
           <span class="stage-scene-label" id="player-scene-label">Scene 1</span>
           <p class="stage-scene-caption" id="player-scene-caption">Synced across all party members</p>

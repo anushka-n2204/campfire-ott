@@ -46,7 +46,7 @@ export class RoomManager {
       chat: [
         {
           id: `msg-welcome-${roomCode}`,
-          senderName: 'FirePulse AI',
+          senderName: 'Campfire AI',
           senderAvatar: '✨',
           text: `Watch party ${roomCode} ready. Invite friends via the Companion view to blend moods!`,
           timestamp: Date.now()

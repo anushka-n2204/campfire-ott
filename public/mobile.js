@@ -74,6 +74,16 @@ function renderRoom() {
     const li = document.createElement('li');
     li.className = 'pick-item';
 
+    const left = document.createElement('div');
+    left.className = 'pick-left';
+
+    const logo = document.createElement('img');
+    logo.className = 'pick-logo';
+    logo.src = rec.platformInfo.logoUrl || `/logos/${rec.platformInfo.id}.svg`;
+    logo.alt = '';
+    logo.width = 28;
+    logo.height = 18;
+
     const info = document.createElement('div');
     const title = document.createElement('strong');
     title.textContent = rec.title.title;
@@ -81,6 +91,7 @@ function renderRoom() {
     meta.className = 'pick-meta';
     meta.textContent = `${rec.platformInfo.name} • ${rec.totalScore}% group match`;
     info.append(title, meta);
+    left.append(logo, info);
 
     const voteCount = (state.room.votes?.[rec.title.id] || []).length;
     const voteBtn = document.createElement('button');
@@ -91,7 +102,7 @@ function renderRoom() {
       sendWs({ type: 'vote_title', titleId: rec.title.id, profileId: state.profileId });
     });
 
-    li.append(info, voteBtn);
+    li.append(left, voteBtn);
     els.groupPicks.appendChild(li);
   }
 
